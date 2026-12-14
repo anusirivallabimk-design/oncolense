@@ -1,0 +1,7 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--bg:244 246 251;--side:255 255 255;--card:255 255 255;--text:15 23 42;--mut:100 116 139;--line:15 23 42}
+.dark{--bg:9 11 18;--side:13 16 26;--card:20 25 39;--text:241 245 249;--mut:148 163 184;--line:255 255 255}
+body{@apply bg-bg text-ink font-sans antialiased;background-image:radial-gradient(60rem 30rem at 85% -10%,rgb(139 92 246/.14),transparent),radial-gradient(40rem 25rem at -5% 10%,rgb(34 211 238/.08),transparent);background-attachment:fixed}
+input,select{@apply rounded-xl border border-line/10 bg-bg/60 px-3 py-2 text-sm outline-none focus:border-accent}
+:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
