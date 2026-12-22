@@ -1,0 +1,406 @@
+{
+  "created_at": "2026-12-15T03:17:56+00:00",
+  "best_model": "Logistic Regression",
+  "best_key": "logistic_regression",
+  "labels": [
+    "LumA",
+    "LumB",
+    "Basal",
+    "HER2",
+    "Normal"
+  ],
+  "selection_basis": "Highest mean cross-validated macro-F1 on the training split (tie-break: CV balanced accuracy). Test-set metrics are reported for unbiased evaluation and were not used for selection.",
+  "models": [
+    {
+      "key": "logistic_regression",
+      "model": "Logistic Regression",
+      "trained_at": "2026-12-15T03:16:47+00:00",
+      "train_seconds": 12.7,
+      "tuned": true,
+      "best_params": {
+        "C": 0.1
+      },
+      "cv_folds": 5,
+      "cv_f1_macro": 0.8620065361328543,
+      "cv_f1_macro_std": 0.04964918275882676,
+      "cv_balanced_accuracy": 0.8714403816992171,
+      "cv_balanced_accuracy_std": 0.05824835674837222,
+      "cv_accuracy": 0.8918518518518519,
+      "n_features_selected": 500,
+      "n_train": 675,
+      "n_test": 169,
+      "signature": {
+        "test_size": 0.2,
+        "tune": true,
+        "cv_folds": 5,
+        "pre": {
+          "variance_threshold": 0.1,
+          "exclude_pam50": true,
+          "top_k_features": 500,
+          "include_normal_like": true,
+          "min_detect_fraction": 0.05
+        },
+        "random_state": 42
+      },
+      "classes": [
+        "LumA",
+        "LumB",
+        "Basal",
+        "HER2",
+        "Normal"
+      ],
+      "accuracy": 0.863905325443787,
+      "balanced_accuracy": 0.8117582417582417,
+      "precision": 0.8272142741588399,
+      "recall": 0.8117582417582417,
+      "f1": 0.8170286870140206,
+      "precision_weighted": 0.8684519070225681,
+      "recall_weighted": 0.863905325443787,
+      "f1_weighted": 0.8648145457009786,
+      "roc_auc_ovr_macro": 0.9762866362403072,
+      "per_class": {
+        "LumA": {
+          "precision": 0.9240506329113924,
+          "recall": 0.8690476190476191,
+          "f1": 0.8957055214723927,
+          "support": 84,
+          "roc_auc": 0.9658263305322128
+        },
+        "LumB": {
+          "precision": 0.7272727272727273,
+          "recall": 0.8205128205128205,
+          "f1": 0.7710843373493976,
+          "support": 39,
+          "roc_auc": 0.9573964497041421
+        },
+        "Basal": {
+          "precision": 0.9655172413793104,
+          "recall": 1.0,
+          "f1": 0.9824561403508771,
+          "support": 28,
+          "roc_auc": 0.9994934143870314
+        },
+        "HER2": {
+          "precision": 0.7692307692307693,
+          "recall": 0.7692307692307693,
+          "f1": 0.7692307692307693,
+          "support": 13,
+          "roc_auc": 0.9940828402366864
+        },
+        "Normal": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6666666666666666,
+          "support": 5,
+          "roc_auc": 0.9646341463414635
+        }
+      },
+      "confusion_matrix": [
+        [
+          73,
+          9,
+          0,
+          1,
+          1
+        ],
+        [
+          5,
+          32,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          28,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          3
+        ]
+      ],
+      "labels": [
+        "LumA",
+        "LumB",
+        "Basal",
+        "HER2",
+        "Normal"
+      ]
+    },
+    {
+      "key": "svm",
+      "model": "SVM",
+      "trained_at": "2026-12-15T03:17:12+00:00",
+      "train_seconds": 19.4,
+      "tuned": true,
+      "best_params": {
+        "C": 10.0,
+        "gamma": "scale"
+      },
+      "cv_folds": 5,
+      "cv_f1_macro": 0.8602494520916185,
+      "cv_f1_macro_std": 0.04947109261641906,
+      "cv_balanced_accuracy": 0.8415476888756002,
+      "cv_balanced_accuracy_std": 0.06750652912444971,
+      "cv_accuracy": 0.9037037037037038,
+      "n_features_selected": 500,
+      "n_train": 675,
+      "n_test": 169,
+      "signature": {
+        "test_size": 0.2,
+        "tune": true,
+        "cv_folds": 5,
+        "pre": {
+          "variance_threshold": 0.1,
+          "exclude_pam50": true,
+          "top_k_features": 500,
+          "include_normal_like": true,
+          "min_detect_fraction": 0.05
+        },
+        "random_state": 42
+      },
+      "classes": [
+        "LumA",
+        "LumB",
+        "Basal",
+        "HER2",
+        "Normal"
+      ],
+      "accuracy": 0.8579881656804734,
+      "balanced_accuracy": 0.7861172161172162,
+      "precision": 0.8360289801907557,
+      "recall": 0.7861172161172162,
+      "f1": 0.8004093330319559,
+      "precision_weighted": 0.8702216655741122,
+      "recall_weighted": 0.8579881656804734,
+      "f1_weighted": 0.8587233976189589,
+      "roc_auc_ovr_macro": 0.9814737259412475,
+      "per_class": {
+        "LumA": {
+          "precision": 0.9125,
+          "recall": 0.8690476190476191,
+          "f1": 0.8902439024390244,
+          "support": 84,
+          "roc_auc": 0.9679271708683473
+        },
+        "LumB": {
+          "precision": 0.7021276595744681,
+          "recall": 0.8461538461538461,
+          "f1": 0.7674418604651163,
+          "support": 39,
+          "roc_auc": 0.9566074950690335
+        },
+        "Basal": {
+          "precision": 0.9655172413793104,
+          "recall": 1.0,
+          "f1": 0.9824561403508771,
+          "support": 28,
+          "roc_auc": 0.9994934143870314
+        },
+        "HER2": {
+          "precision": 1.0,
+          "recall": 0.6153846153846154,
+          "f1": 0.7619047619047619,
+          "support": 13,
+          "roc_auc": 0.9930966469428008
+        },
+        "Normal": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6,
+          "support": 5,
+          "roc_auc": 0.9902439024390244
+        }
+      },
+      "confusion_matrix": [
+        [
+          73,
+          9,
+          0,
+          0,
+          2
+        ],
+        [
+          6,
+          33,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          28,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          3
+        ]
+      ],
+      "labels": [
+        "LumA",
+        "LumB",
+        "Basal",
+        "HER2",
+        "Normal"
+      ]
+    },
+    {
+      "key": "random_forest",
+      "model": "Random Forest",
+      "trained_at": "2026-12-15T03:17:55+00:00",
+      "train_seconds": 33.4,
+      "tuned": true,
+      "best_params": {
+        "max_depth": null,
+        "min_samples_leaf": 3
+      },
+      "cv_folds": 5,
+      "cv_f1_macro": 0.784123486803436,
+      "cv_f1_macro_std": 0.06697044322653638,
+      "cv_balanced_accuracy": 0.7575102771761194,
+      "cv_balanced_accuracy_std": 0.056672024650882426,
+      "cv_accuracy": 0.8829629629629631,
+      "n_features_selected": 500,
+      "n_train": 675,
+      "n_test": 169,
+      "signature": {
+        "test_size": 0.2,
+        "tune": true,
+        "cv_folds": 5,
+        "pre": {
+          "variance_threshold": 0.1,
+          "exclude_pam50": true,
+          "top_k_features": 500,
+          "include_normal_like": true,
+          "min_detect_fraction": 0.05
+        },
+        "random_state": 42
+      },
+      "classes": [
+        "LumA",
+        "LumB",
+        "Basal",
+        "HER2",
+        "Normal"
+      ],
+      "accuracy": 0.8579881656804734,
+      "balanced_accuracy": 0.7081318681318681,
+      "precision": 0.9120698565445959,
+      "recall": 0.7081318681318682,
+      "f1": 0.7467433289105115,
+      "precision_weighted": 0.869824699594609,
+      "recall_weighted": 0.8579881656804734,
+      "f1_weighted": 0.8514814708194084,
+      "roc_auc_ovr_macro": 0.9737319327309629,
+      "per_class": {
+        "LumA": {
+          "precision": 0.8837209302325582,
+          "recall": 0.9047619047619048,
+          "f1": 0.8941176470588236,
+          "support": 84,
+          "roc_auc": 0.9686274509803922
+        },
+        "LumB": {
+          "precision": 0.7111111111111111,
+          "recall": 0.8205128205128205,
+          "f1": 0.7619047619047619,
+          "support": 39,
+          "roc_auc": 0.9540433925049311
+        },
+        "Basal": {
+          "precision": 0.9655172413793104,
+          "recall": 1.0,
+          "f1": 0.9824561403508771,
+          "support": 28,
+          "roc_auc": 0.9994934143870314
+        },
+        "HER2": {
+          "precision": 1.0,
+          "recall": 0.6153846153846154,
+          "f1": 0.7619047619047619,
+          "support": 13,
+          "roc_auc": 0.9916173570019724
+        },
+        "Normal": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333,
+          "support": 5,
+          "roc_auc": 0.9548780487804879
+        }
+      },
+      "confusion_matrix": [
+        [
+          76,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          32,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          28,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          8,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "labels": [
+        "LumA",
+        "LumB",
+        "Basal",
+        "HER2",
+        "Normal"
+      ]
+    }
+  ],
+  "n_test": 169,
+  "n_train": 675
+}

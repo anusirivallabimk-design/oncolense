@@ -1,0 +1,15 @@
+# Datasets (large, license-governed) - never commit
+data/raw/
+data/uploads/
+*.gz
+*.tsv
+# Generated artifacts
+artifacts/
+results/
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.env

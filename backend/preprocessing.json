@@ -1,0 +1,226 @@
+{
+  "params": {
+    "variance_threshold": 0.1,
+    "exclude_pam50": true,
+    "top_k_features": 500,
+    "include_normal_like": true,
+    "min_detect_fraction": 0.05
+  },
+  "created_at": "2026-12-15T03:16:03+00:00",
+  "test_size": 0.2,
+  "before": {
+    "samples": 1218,
+    "genes": 20530
+  },
+  "after": {
+    "samples": 844,
+    "genes": 500
+  },
+  "stages": [
+    {
+      "name": "Expression matrix loaded",
+      "samples": 1218,
+      "genes": 20530,
+      "detail": "1218 samples x 20530 genes, log2-scale RSEM (no re-transform)"
+    },
+    {
+      "name": "Matched with clinical matrix",
+      "samples": 1218,
+      "genes": 20530,
+      "detail": "1218 sample IDs shared; 0 expression-only dropped"
+    },
+    {
+      "name": "Primary tumours only",
+      "samples": 1097,
+      "genes": 20530,
+      "detail": "removed non-primary samples: {'Solid Tissue Normal': 114, 'Metastatic': 7} (e.g. solid normal tissue would corrupt 'Normal' labels)"
+    },
+    {
+      "name": "Valid PAM50 label present",
+      "samples": 844,
+      "genes": 20530,
+      "detail": "253 primary tumours without PAM50Call_RNAseq removed"
+    },
+    {
+      "name": "Duplicate patients removed",
+      "samples": 844,
+      "genes": 20530,
+      "detail": "0 additional samples from already-included patients dropped (prevents patient-level leakage)"
+    },
+    {
+      "name": "Unmapped gene IDs removed",
+      "samples": 844,
+      "genes": 20501,
+      "detail": "29 identifiers without gene symbol"
+    },
+    {
+      "name": "PAM50 classifier genes excluded",
+      "samples": 844,
+      "genes": 20451,
+      "detail": "50/50 genes removed to avoid circular prediction of a PAM50-derived label"
+    },
+    {
+      "name": "Missing-value handling",
+      "samples": 844,
+      "genes": 20451,
+      "detail": "0 all-NaN genes and 0 samples with >20% NaN dropped; 0 remaining NaN will be median-imputed inside the training pipeline"
+    },
+    {
+      "name": "Train/test split (stratified)",
+      "samples": 675,
+      "genes": 20451,
+      "detail": "675 train / 169 held-out test (test_size=0.2); test set is never used for selection or tuning"
+    },
+    {
+      "name": "Expression filter (train only)",
+      "samples": 675,
+      "genes": 18887,
+      "detail": "kept genes with variance > 0.1 and detected (>0) in >= 5% of training samples"
+    },
+    {
+      "name": "ANOVA F-test top-k (train only)",
+      "samples": 675,
+      "genes": 500,
+      "detail": "SelectKBest(f_classif); re-fitted inside every cross-validation fold during training"
+    }
+  ],
+  "class_counts": {
+    "LumA": 421,
+    "LumB": 192,
+    "Basal": 141,
+    "HER2": 67,
+    "Normal": 23
+  },
+  "classes": [
+    "LumA",
+    "LumB",
+    "Basal",
+    "HER2",
+    "Normal"
+  ],
+  "missing_values_remaining": 0,
+  "pam50_excluded": [
+    "UBE2T",
+    "BIRC5",
+    "NUF2",
+    "CDC6",
+    "CCNB1",
+    "TYMS",
+    "MYBL2",
+    "CEP55",
+    "MELK",
+    "NDC80",
+    "RRM2",
+    "UBE2C",
+    "CENPF",
+    "PTTG1",
+    "EXO1",
+    "ORC6L",
+    "ANLN",
+    "CCNE1",
+    "CDC20",
+    "MKI67",
+    "KIF2C",
+    "ACTR3B",
+    "MYC",
+    "EGFR",
+    "KRT5",
+    "PHGDH",
+    "CDH3",
+    "MIA",
+    "KRT17",
+    "FOXC1",
+    "SFRP1",
+    "KRT14",
+    "ESR1",
+    "SLC39A6",
+    "BAG1",
+    "MAPT",
+    "PGR",
+    "CXXC5",
+    "MLPH",
+    "BCL2",
+    "MDM2",
+    "NAT1",
+    "FOXA1",
+    "BLVRA",
+    "MMP11",
+    "GPR160",
+    "FGFR4",
+    "GRB7",
+    "TMEM45B",
+    "ERBB2"
+  ],
+  "split": {
+    "train": 675,
+    "test": 169,
+    "train_class_counts": {
+      "LumA": 337,
+      "LumB": 153,
+      "Basal": 113,
+      "HER2": 54,
+      "Normal": 18
+    },
+    "test_class_counts": {
+      "LumA": 84,
+      "LumB": 39,
+      "Basal": 28,
+      "HER2": 13,
+      "Normal": 5
+    }
+  },
+  "dry_run_selected_genes_top": [
+    "CAMKV",
+    "GTSE1",
+    "RARRES1",
+    "THSD4",
+    "CHST2",
+    "CHST4",
+    "GPSM2",
+    "ZNF703",
+    "CKS1B",
+    "ART3",
+    "CPEB2",
+    "ABAT",
+    "MCM10",
+    "SIDT1",
+    "GPR77",
+    "TTC7A",
+    "IGFBP4",
+    "SKP2",
+    "STMN1",
+    "KIAA0020",
+    "CPLX1",
+    "ERGIC1",
+    "GSDMC",
+    "DLGAP5",
+    "TTC8",
+    "CLCN4",
+    "TBC1D9",
+    "LOC84856",
+    "PRKX",
+    "C4orf34",
+    "PSMB2",
+    "KCNK5",
+    "CRY2",
+    "IL6ST",
+    "ORC1L",
+    "C1orf135",
+    "FAM64A",
+    "CDC45",
+    "FSIP1",
+    "C16orf57",
+    "RND1",
+    "LRRC48",
+    "B3GNT5",
+    "SYT9",
+    "SCHIP1",
+    "ENO1",
+    "MATN4",
+    "STIL",
+    "LOC100127888",
+    "TMCC2"
+  ],
+  "seconds": 0.1,
+  "message": "Cohort built and filters fitted on the training split. Final per-model pipelines refit during training."
+}
