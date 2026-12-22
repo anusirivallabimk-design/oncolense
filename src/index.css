@@ -1,7 +1,84 @@
-@tailwind base;@tailwind components;@tailwind utilities;
-:root{--bg:244 246 251;--side:255 255 255;--card:255 255 255;--text:15 23 42;--mut:100 116 139;--line:15 23 42}
-.dark{--bg:9 11 18;--side:13 16 26;--card:20 25 39;--text:241 245 249;--mut:148 163 184;--line:255 255 255}
-body{@apply bg-bg text-ink font-sans antialiased;background-image:radial-gradient(60rem 30rem at 85% -10%,rgb(139 92 246/.14),transparent),radial-gradient(40rem 25rem at -5% 10%,rgb(34 211 238/.08),transparent);background-attachment:fixed}
-input,select{@apply rounded-xl border border-line/10 bg-bg/60 px-3 py-2 text-sm outline-none focus:border-accent}
-:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 248 255;
+  --side: 255 255 255;
+  --card: 255 255 255;
+  --text: 46 39 77;
+  --mut: 113 104 148;
+  --line: 167 139 250;
+}
+
+.dark {
+  --bg: 30 26 48;
+  --side: 37 32 59;
+  --card: 46 40 74;
+  --text: 245 242 255;
+  --mut: 196 187 228;
+  --line: 196 181 253;
+}
+
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  background-image:
+    radial-gradient(58rem 34rem at 90% -8%, rgb(196 181 253 / 0.36), transparent 65%),
+    radial-gradient(48rem 30rem at 5% 8%, rgb(251 207 232 / 0.38), transparent 62%),
+    radial-gradient(52rem 32rem at 52% 102%, rgb(186 230 253 / 0.42), transparent 65%),
+    radial-gradient(36rem 24rem at 15% 78%, rgb(237 233 254 / 0.35), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(55rem 30rem at 85% -10%, rgb(155 124 246 / 0.24), transparent 65%),
+    radial-gradient(42rem 28rem at -5% 12%, rgb(244 114 182 / 0.16), transparent 60%),
+    radial-gradient(44rem 28rem at 55% 100%, rgb(96 189 248 / 0.18), transparent 62%);
+}
+
+@layer base {
+  :where(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea) {
+    @apply rounded-xl border border-line/30 bg-card/85 px-3 py-2 text-sm text-ink outline-none transition placeholder:text-mut/70 focus:border-accent focus:ring-2 focus:ring-lavender/40;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #9B7CF6;
+  outline-offset: 2px;
+}
+
+/* Soft floating animation for 3D pastel illustrations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Gentle pastel scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(237 233 254 / 0.35);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #C4B5FD, #F9A8D4, #93C5FD);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
